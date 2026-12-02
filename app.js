@@ -1,5 +1,5 @@
 const listings = [
-  { name:"Mountain Spring Retreat", loc:"11004 Mountain Spg Dr, VA", type:"Cabins", beds:3, guests:6, price:250, rating:4.9, emoji:"🏔️", bg:"#90a4ae,#37474f" },
+  { name:"Mountain Spring Retreat", loc:"11004 Mountain Spg Dr, Glen Allen, VA", type:"Cabins", beds:3, guests:6, price:250, rating:4.9, emoji:"🏔️", bg:"#90a4ae,#37474f" },
 ];
 const types = ["All"];
 let type = "All";
