@@ -3,24 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Waterbury</title>
+  <title>Waterbury Stays – Vacation Rentals</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Waterbury</h1>
-    <p>Welcome to my website!</p>
-  </header>
+  <nav class="nav">
+    <a class="logo" href="#">🏡 Waterbury<span>Stays</span></a>
+    <div class="looks" role="group" aria-label="Choose a look">
+      <label for="look">Look:</label>
+      <select id="look">
+        <option value="coral">1 · Coral (Airbnb)</option>
+        <option value="navy">2 · Navy (Vrbo)</option>
+        <option value="forest">3 · Forest</option>
+        <option value="sunset">4 · Sunset</option>
+        <option value="midnight">5 · Midnight (Dark)</option>
+      </select>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Find your perfect getaway</h1>
+    <p>Cabins, beach houses and city lofts for every trip.</p>
+    <form class="search" id="search">
+      <div><label>Where</label><input id="q" placeholder="Search destinations"></div>
+      <div><label>Check in</label><input type="date"></div>
+      <div><label>Check out</label><input type="date"></div>
+      <div><label>Guests</label><input id="guests" type="number" min="1" value="2"></div>
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <section class="chips" id="chips"></section>
+
   <main>
-    <section>
-      <h2>About</h2>
-      <p>This is a simple site hosted on GitHub Pages. Edit <code>index.html</code> to make it your own.</p>
-    </section>
-    <section>
-      <h2>Contact</h2>
-      <p><a href="https://github.com/bencmparks">github.com/bencmparks</a></p>
-    </section>
+    <h2 id="count"></h2>
+    <div class="grid" id="grid"></div>
   </main>
-  <footer>&copy; 2026 bencmparks</footer>
+
+  <footer>&copy; 2026 Waterbury Stays · a demo site by bencmparks</footer>
+  <script src="app.js"></script>
 </body>
 </html>
