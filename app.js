@@ -1,15 +1,7 @@
 const listings = [
-  { name:"Lakeside Cabin", loc:"Lake Tahoe, CA", type:"Cabins", beds:3, guests:6, price:240, rating:4.9, emoji:"🏕️", bg:"#6aa84f,#274e13" },
-  { name:"Oceanfront Villa", loc:"Malibu, CA", type:"Beach", beds:4, guests:8, price:520, rating:4.8, emoji:"🏖️", bg:"#4fc3f7,#0277bd" },
-  { name:"Downtown Loft", loc:"New York, NY", type:"City", beds:1, guests:2, price:180, rating:4.7, emoji:"🌆", bg:"#9575cd,#4527a0" },
-  { name:"Mountain Chalet", loc:"Aspen, CO", type:"Cabins", beds:5, guests:10, price:610, rating:5.0, emoji:"🏔️", bg:"#90a4ae,#37474f" },
-  { name:"Desert Retreat", loc:"Sedona, AZ", type:"Unique", beds:2, guests:4, price:210, rating:4.6, emoji:"🌵", bg:"#ffb74d,#e65100" },
-  { name:"Bayview Cottage", loc:"Waterbury, CT", type:"Beach", beds:2, guests:4, price:150, rating:4.8, emoji:"⛵", bg:"#4db6ac,#00695c" },
-  { name:"Treehouse Escape", loc:"Portland, OR", type:"Unique", beds:1, guests:2, price:130, rating:4.9, emoji:"🌳", bg:"#aed581,#33691e" },
-  { name:"Historic Brownstone", loc:"Boston, MA", type:"City", beds:3, guests:6, price:290, rating:4.5, emoji:"🏙️", bg:"#e57373,#b71c1c" },
-  { name:"Ski-In Lodge", loc:"Stowe, VT", type:"Cabins", beds:4, guests:8, price:380, rating:4.8, emoji:"⛷️", bg:"#81d4fa,#01579b" },
+  { name:"Mountain Spring Retreat", loc:"11004 Mountain Spg Dr, VA", type:"Cabins", beds:3, guests:6, price:250, rating:4.9, emoji:"🏔️", bg:"#90a4ae,#37474f" },
 ];
-const types = ["All", "Cabins", "Beach", "City", "Unique"];
+const types = ["All"];
 let type = "All";
 
 const $ = id => document.getElementById(id);
