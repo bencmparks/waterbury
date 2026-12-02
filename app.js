@@ -25,7 +25,7 @@ function render() {
     (l.name + " " + l.loc).toLowerCase().includes(q));
   $("count").textContent = `${list.length} stay${list.length === 1 ? "" : "s"}`;
   grid.innerHTML = list.map(l => `
-    <article class="card">
+    <article class="card" data-i="${listings.indexOf(l)}" tabindex="0">
       <div class="photo" style="background:linear-gradient(135deg,${l.bg.split(",")[0]},${l.bg.split(",")[1]})">
         ${l.emoji}<button class="heart" aria-label="Save">♡</button>
       </div>
@@ -47,9 +47,40 @@ chips.addEventListener("click", e => {
   render();
 });
 grid.addEventListener("click", e => {
-  if (e.target.classList.contains("heart"))
+  if (e.target.classList.contains("heart")) {
     e.target.textContent = e.target.textContent === "♡" ? "♥" : "♡";
+    return;
+  }
+  const card = e.target.closest(".card");
+  if (card) openModal(listings[+card.dataset.i]);
 });
+grid.addEventListener("keydown", e => {
+  const card = e.target.closest(".card");
+  if (card && e.key === "Enter") openModal(listings[+card.dataset.i]);
+});
+
+const modal = $("modal");
+function openModal(l) {
+  const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(l.loc) + "&output=embed";
+  const dirUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l.loc);
+  $("modal-body").innerHTML = `
+    <div class="photo" style="background:linear-gradient(135deg,${l.bg.split(",")[0]},${l.bg.split(",")[1]})">${l.emoji}</div>
+    <div class="info">
+      <span class="rating">★ ${l.rating}</span>
+      <h2>${l.name}</h2>
+      <p class="meta">${l.loc}</p>
+      <p class="meta">${l.beds} bed${l.beds > 1 ? "s" : ""} · sleeps ${l.guests}</p>
+      <p class="price"><b>$${l.price}</b> / night</p>
+      <iframe class="map" src="${mapUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of ${l.loc}"></iframe>
+      <p><a class="btn" href="${dirUrl}" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>`;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeModal() { modal.hidden = true; document.body.style.overflow = ""; }
+$("close").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 $("search").addEventListener("submit", e => { e.preventDefault(); render(); });
 $("q").addEventListener("input", render);
 render();
